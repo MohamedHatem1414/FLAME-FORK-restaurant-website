@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flame & Fork | Fine Dining Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fbf7ee',
+                            100: '#f4e6cc',
+                            400: '#e1b16c',
+                            500: '#c5a059',
+                            600: '#a37f43',
+                        },
+                        dark: {
+                            900: '#0B0B0B',
+                            800: '#121212',
+                            700: '#1A1A1A',
+                            600: '#242424',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Scroll Reveal Custom Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-300 font-sans antialiased overflow-x-hidden">
+
+    <header class="fixed w-full z-50 bg-dark-900/90 backdrop-blur-md border-b border-gold-500/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2">
+                <i data-lucide="flame" class="w-8 h-8 text-gold-500 animate-pulse"></i>
+                <span class="font-serif text-2xl font-bold tracking-wider text-white">FLAME & FORK</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm tracking-widest text-gray-400">
+                <a href="#about" class="hover:text-gold-400 transition-colors">ABOUT</a>
+                <a href="#menu" class="hover:text-gold-400 transition-colors">MENU</a>
+                <a href="#features" class="hover:text-gold-400 transition-colors">WHY US</a>
+                <a href="#gallery" class="hover:text-gold-400 transition-colors">GALLERY</a>
+                <a href="#contact" class="hover:text-gold-400 transition-colors">CONTACT</a>
+                <a href="#reserve" class="bg-gold-500 hover:bg-gold-600 text-dark-900 px-5 py-2.5 font-bold tracking-wider transition-all duration-300 rounded-sm">BOOK A TABLE</a>
+            </nav>
+
+            <button class="md:hidden text-white focus:outline-none" id="mobile-menu-btn">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <div class="hidden md:hidden bg-dark-800 border-b border-gold-500/10 px-4 pt-2 pb-6 absolute w-full left-0 transition-all" id="mobile-menu">
+            <div class="flex flex-col gap-4 text-center tracking-widest font-medium pt-4">
+                <a href="#about" class="mobile-link py-2 text-gray-300 hover:text-gold-400">ABOUT</a>
+                <a href="#menu" class="mobile-link py-2 text-gray-300 hover:text-gold-400">MENU</a>
+                <a href="#features" class="mobile-link py-2 text-gray-300 hover:text-gold-400">WHY US</a>
+                <a href="#gallery" class="mobile-link py-2 text-gray-300 hover:text-gold-400">GALLERY</a>
+                <a href="#contact" class="mobile-link py-2 text-gray-300 hover:text-gold-400">CONTACT</a>
+                <a href="#reserve" class="mobile-link bg-gold-500 text-dark-900 py-3 font-bold tracking-wider rounded-sm mt-2">BOOK A TABLE</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative h-screen flex items-center justify-center bg-black overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80" alt="Gourmet Steak" class="w-full h-full object-cover opacity-40 scale-105 animate-[subtle-zoom_20s_infinite_alternate]">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-4 mt-16">
+            <div class="flex justify-center mb-4">
+                <i data-lucide="utensils" class="w-10 h-10 text-gold-400"></i>
+            </div>
+            <p class="text-gold-400 font-serif tracking-widest uppercase text-sm sm:text-base mb-3 block">Welcome to Flame & Fork</p>
+            <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl font-bold text-white tracking-tight leading-tight mb-6">
+                A Fine Dining Experience <br><span class="text-gold-400 italic font-normal">Like No Other</span>
+            </h1>
+            <p class="text-gray-400 max-w-xl mx-auto text-base sm:text-lg mb-10 font-light leading-relaxed">
+                Indulge in a culinary journey where master craftsmanship meets raw open flames, creating timeless dishes infused with modern luxury.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#reserve" class="w-full sm:w-auto bg-gold-500 hover:bg-gold-600 text-dark-900 px-8 py-4 font-bold tracking-widest text-sm transition-all duration-300 rounded-sm shadow-lg shadow-gold-500/10">RESERVE A TABLE</a>
+                <a href="#menu" class="w-full sm:w-auto border border-white/20 hover:border-gold-400 hover:text-gold-400 text-white px-8 py-4 font-bold tracking-widest text-sm transition-all duration-300 rounded-sm backdrop-blur-sm">VIEW MENU</a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+            <a href="#about" aria-label="Scroll Down"><i data-lucide="chevron-down" class="text-gold-400 w-6 h-6"></i></a>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-dark-900 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="text-gold-400 font-serif tracking-widest uppercase text-xs block mb-2">OUR STORY</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-6 leading-tight">Crafting Memories Through Culinary Excellence</h2>
+                    <p class="text-gray-400 font-light mb-6 leading-relaxed">
+                        Founded on the principles of sourcing local premium ingredients and respecting classical gastronomy techniques, Flame & Fork reinvents open-fire luxury. Every cut, every sear, and every drizzle is tailored to evoke an unforgettable sensory response.
+                    </p>
+                    <p class="text-gray-400 font-light mb-8 leading-relaxed">
+                        Our master chefs balance the untamed intensity of real woodfire smoke with the delicate sophistication of modern presentation. Welcome to the pinnacle of hospitality.
+                    </p>
+                    
+                    <div class="grid grid-cols-3 gap-4 border-t border-gold-500/10 pt-8">
+                        <div>
+                            <p class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">10+</p>
+                            <p class="text-xs tracking-wider text-gray-500 uppercase mt-1">Years Experience</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">5k+</p>
+                            <p class="text-xs tracking-wider text-gray-500 uppercase mt-1">Happy Guests</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">3</p>
+                            <p class="text-xs tracking-wider text-gray-500 uppercase mt-1">Culinary Awards</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative reveal lg:mt-0 mt-8">
+                    <div class="absolute inset-0 border border-gold-500/20 translate-x-4 translate-y-4 z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=800&q=80" alt="Chef preparing dish" class="w-full h-[500px] object-cover relative z-10 grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-24 bg-dark-800 border-y border-gold-500/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16 reveal">
+                <span class="text-gold-400 font-serif tracking-widest uppercase text-xs block mb-2">DISCOVER</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-4">Our Featured Masterpieces</h2>
+                <div class="w-16 h-[1px] bg-gold-400 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-dark-700 border border-gold-500/5 rounded-sm overflow-hidden group hover:border-gold-500/20 transition-all duration-300 reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?auto=format&fit=crop&w=600&q=80" alt="Tomahawk Steak" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-white tracking-wide">Signature Tomahawk</h3>
+                            <span class="text-gold-400 font-serif font-bold">$125</span>
+                        </div>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed">Dry-aged 45 days, seared over prime hickory and mesquite oak fire. Served with bone marrow butter.</p>
+                    </div>
+                </div>
+
+                <div class="bg-dark-700 border border-gold-500/5 rounded-sm overflow-hidden group hover:border-gold-500/20 transition-all duration-300 reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80" alt="Pan-Seared Salmon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-white tracking-wide">Glazed Atlantic Salmon</h3>
+                            <span class="text-gold-400 font-serif font-bold">$42</span>
+                        </div>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed">Crispy skin salmon with orange-ginger reduction, wild asparagus, and saffron infused jasmine rice.</p>
+                    </div>
+                </div>
+
+                <div class="bg-dark-700 border border-gold-500/5 rounded-sm overflow-hidden group hover:border-gold-500/20 transition-all duration-300 reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" alt="Smoked Lamb Chops" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-white tracking-wide">Charcoal Lamb Chops</h3>
+                            <span class="text-gold-400 font-serif font-bold">$58</span>
+                        </div>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed">Herb-crusted NZ lamb rack, slow roasted over charcoal with truffle-infused potato purée.</p>
+                    </div>
+                </div>
+
+                <div class="bg-dark-700 border border-gold-500/5 rounded-sm overflow-hidden group hover:border-gold-500/20 transition-all duration-300 reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80" alt="Truffle Ravioli" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-white tracking-wide">Black Truffle Ravioli</h3>
+                            <span class="text-gold-400 font-serif font-bold">$38</span>
+                        </div>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed">House-made wild mushroom ravioli bathed in a golden white truffle butter reduction.</p>
+                    </div>
+                </div>
+
+                <div class="bg-dark-700 border border-gold-500/5 rounded-sm overflow-hidden group hover:border-gold-500/20 transition-all duration-300 reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80" alt="Burrata Salad" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-white tracking-wide">Heirloom Burrata Salad</h3>
+                            <span class="text-gold-400 font-serif font-bold">$26</span>
+                        </div>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed">Creamy Italian burrata cheese, multi-colored heirloom tomatoes, micro-basil, aged balsamic.</p>
+                    </div>
+                </div>
+
+                <div class="bg-dark-700 border border-gold-500/5 rounded-sm overflow-hidden group hover:border-gold-500/20 transition-all duration-300 reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=600&q=80" alt="Chocolate Soufflé" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-white tracking-wide">Lava Soufflé & Gold Leaf</h3>
+                            <span class="text-gold-400 font-serif font-bold">$32</span>
+                        </div>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed">70% dark Belgian chocolate flowing center, paired with Tahitian vanilla bean ice cream.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-24 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16 reveal">
+                <span class="text-gold-400 font-serif tracking-widest uppercase text-xs block mb-2">PROMISE</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-4">Our Elements of Quality</h2>
+                <div class="w-16 h-[1px] bg-gold-400 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="p-8 bg-dark-800 border border-gold-500/5 rounded-sm text-center hover:-translate-y-2 transition-transform duration-300 reveal">
+                    <div class="inline-block p-4 bg-dark-700 rounded-full mb-4">
+                        <i data-lucide="leaf" class="w-6 h-6 text-gold-400"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-white mb-2">Fresh Ingredients</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Daily arrivals of organic vegetables and hyper-local boutique farm produce.</p>
+                </div>
+                <div class="p-8 bg-dark-800 border border-gold-500/5 rounded-sm text-center hover:-translate-y-2 transition-transform duration-300 reveal">
+                    <div class="inline-block p-4 bg-dark-700 rounded-full mb-4">
+                        <i data-lucide="award" class="w-6 h-6 text-gold-400"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-white mb-2">Expert Chefs</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Trained internationally across Michelin-caliber kitchens around the world.</p>
+                </div>
+                <div class="p-8 bg-dark-800 border border-gold-500/5 rounded-sm text-center hover:-translate-y-2 transition-transform duration-300 reveal">
+                    <div class="inline-block p-4 bg-dark-700 rounded-full mb-4">
+                        <i data-lucide="zap" class="w-6 h-6 text-gold-400"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-white mb-2">Fast Service</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Pacing mapped to perfection. Seamless workflows from hot pass to table.</p>
+                </div>
+                <div class="p-8 bg-dark-800 border border-gold-500/5 rounded-sm text-center hover:-translate-y-2 transition-transform duration-300 reveal">
+                    <div class="inline-block p-4 bg-dark-700 rounded-full mb-4">
+                        <i data-lucide="gem" class="w-6 h-6 text-gold-400"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-white mb-2">Premium Quality</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">A5 Wagyu cuts, Line-caught seafood, and architectural dessert plates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-dark-800 border-t border-gold-500/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16 reveal">
+                <span class="text-gold-400 font-serif tracking-widest uppercase text-xs block mb-2">TESTIMONIALS</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-4">Words From Our Guests</h2>
+                <div class="w-16 h-[1px] bg-gold-400 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-dark-700 p-8 border border-gold-500/5 rounded-sm flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex gap-1 mb-4 text-gold-400">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-400 text-sm italic font-light leading-relaxed mb-6">
+                            "The Tomahawk steak was an absolute religious experience. The sear on the exterior combined with the smoke element sets Flame & Fork miles ahead of ordinary steakhouses."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100&q=80" alt="Marcus V." class="w-10 h-10 rounded-full object-cover border border-gold-400">
+                        <div>
+                            <p class="text-white font-serif text-sm font-semibold">Marcus Vance</p>
+                            <p class="text-xs text-gray-500">Connoisseur</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-dark-700 p-8 border border-gold-500/5 rounded-sm flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex gap-1 mb-4 text-gold-400">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-400 text-sm italic font-light leading-relaxed mb-6">
+                            "Impeccable interior atmosphere, pristine service, and beautifully artistic food. The truffle ravioli burst with luxurious depth. A flawless 10 out of 10."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80" alt="Elena R." class="w-10 h-10 rounded-full object-cover border border-gold-400">
+                        <div>
+                            <p class="text-white font-serif text-sm font-semibold">Elena Rostova</p>
+                            <p class="text-xs text-gray-500">Food Journalist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-dark-700 p-8 border border-gold-500/5 rounded-sm flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex gap-1 mb-4 text-gold-400">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-400 text-sm italic font-light leading-relaxed mb-6">
+                            "The hospitality is pure gold standard. Booking a table was effortless, and the somatic styling elements from custom cocktails to open flame desserts are unmatched."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&h=100&q=80" alt="Jonathan K." class="w-10 h-10 rounded-full object-cover border border-gold-400">
+                        <div>
+                            <p class="text-white font-serif text-sm font-semibold">Jonathan Kreg</p>
+                            <p class="text-xs text-gray-500">Regular Guest</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16 reveal">
+                <span class="text-gold-400 font-serif tracking-widest uppercase text-xs block mb-2">VISUALS</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-4">Glimpses of Luxury</h2>
+                <div class="w-16 h-[1px] bg-gold-400 mx-auto"></div>
+            </div>
+
+            <div class="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4 reveal">
+                <div class="break-inside-avoid overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80" alt="Restaurant Interior" class="w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i data-lucide="maximize-2" class="text-gold-400"></i></div>
+                </div>
+                <div class="break-inside-avoid overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Premium Drinks" class="w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i data-lucide="maximize-2" class="text-gold-400"></i></div>
+                </div>
+                <div class="break-inside-avoid overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="Artistic Food Plating" class="w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i data-lucide="maximize-2" class="text-gold-400"></i></div>
+                </div>
+                <div class="break-inside-avoid overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=800&q=80" alt="Wine Pouring" class="w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i data-lucide="maximize-2" class="text-gold-400"></i></div>
+                </div>
+                <div class="break-inside-avoid overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="Bar Setting" class="w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i data-lucide="maximize-2" class="text-gold-400"></i></div>
+                </div>
+                <div class="break-inside-avoid overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Gourmet Plating" class="w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i data-lucide="maximize-2" class="text-gold-400"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-4" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white hover:text-gold-400"><i data-lucide="x" class="w-8 h-8"></i></button>
+        <img id="lightbox-img" src="" alt="Enlarged View" class="max-w-full max-h-[85vh] object-contain border border-gold-500/20" onclick="event.stopPropagation()">
+    </div>
+
+    <section id="reserve" class="py-24 bg-dark-800 border-y border-gold-500/5 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 reveal">
+                <span class="text-gold-400 font-serif tracking-widest uppercase text-xs block mb-2">RESERVATIONS</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-4">Secure Your Table</h2>
+                <p class="text-gray-400 text-sm max-w-md mx-auto font-light">For parties greater than 8, please contact our dedicated guest concierge line directly.</p>
+            </div>
+
+            <form class="space-y-6 bg-dark-900/50 backdrop-blur-sm p-8 sm:p-12 border border-gold-500/10 rounded-sm reveal" onsubmit="event.preventDefault(); alert('Reservation submitted successfully!');">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-medium tracking-wider text-gray-400 uppercase mb-2">Full Name</label>
+                        <input type="text" required class="w-full bg-dark-700 border border-gray-700 focus:border-gold-400 text-white px-4 py-3 text-sm rounded-sm outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium tracking-wider text-gray-400 uppercase mb-2">Email Address</label>
+                        <input type="email" required class="w-full bg-dark-700 border border-gray-700 focus:border-gold-400 text-white px-4 py-3 text-sm rounded-sm outline-none transition-colors">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-xs font-medium tracking-wider text-gray-400 uppercase mb-2">Phone Number</label>
+                        <input type="tel" required class="w-full bg-dark-700 border border-gray-700 focus:border-gold-400 text-white px-4 py-3 text-sm rounded-sm outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium tracking-wider text-gray-400 uppercase mb-2">Number of Guests</label>
+                        <select class="w-full bg-dark-700 border border-gray-700 focus:border-gold-400 text-white px-4 py-3 text-sm rounded-sm outline-none transition-colors">
+                            <option>2 Guests</option>
+                            <option>4 Guests</option>
+                            <option>6 Guests</option>
+                            <option>8 Guests</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium tracking-wider text-gray-400 uppercase mb-2">Date & Time</label>
+                        <input type="datetime-local" required class="w-full bg-dark-700 border border-gray-700 focus:border-gold-400 text-white px-4 py-3 text-sm rounded-sm outline-none transition-colors">
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-dark-900 font-bold tracking-widest text-sm py-4 transition-all duration-300 rounded-sm">CONFIRM BOOKING</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+                
+                <div class="space-y-8 reveal">
+                    <div>
+                        <span class="text-gold-400 font-serif tracking-widest uppercase text-xs block mb-2">LOCATE US</span>
+                        <h2 class="font-serif text-4xl font-bold text-white mb-6">Contact & Hours</h2>
+                        <div class="w-12 h-[1px] bg-gold-400"></div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="p-2 bg-dark-800 border border-gold-500/10 text-gold-400 rounded-sm"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="font-serif text-white font-bold tracking-wide">Address</h4>
+                                <p class="text-gray-400 text-sm mt-1 font-light">742 Evergreen Terrace, Luxury District, NY 10001</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="p-2 bg-dark-800 border border-gold-500/10 text-gold-400 rounded-sm"><i data-lucide="phone" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="font-serif text-white font-bold tracking-wide">Phone</h4>
+                                <p class="text-gray-400 text-sm mt-1 font-light">+10000000000</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="p-2 bg-dark-800 border border-gold-500/10 text-gold-400 rounded-sm"><i data-lucide="mail" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="font-serif text-white font-bold tracking-wide">Inquiries</h4>
+                                <p class="text-gray-400 text-sm mt-1 font-light">concierge@flameandfork.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-dark-800 p-8 border border-gold-500/10 rounded-sm reveal lg:mt-16">
+                    <h3 class="font-serif text-xl font-bold text-white mb-4 tracking-wide flex items-center gap-2">
+                        <i data-lucide="clock" class="text-gold-400 w-5 h-5"></i> Operational Hours
+                    </h3>
+                    <div class="space-y-3 text-sm font-light text-gray-400">
+                        <div class="flex justify-between border-b border-gray-700/50 pb-2"><span>Monday - Thursday</span><span>5:00 PM - 10:30 PM</span></div>
+                        <div class="flex justify-between border-b border-gray-700/50 pb-2"><span>Friday - Saturday</span><span>4:30 PM - 11:30 PM</span></div>
+                        <div class="flex justify-between"><span>Sunday Brunch</span><span>11:00 AM - 4:00 PM</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full h-72 lg:h-80 bg-dark-800 border border-gold-500/10 relative rounded-sm overflow-hidden reveal lg:mt-16">
+                    <div class="absolute inset-0 bg-neutral-900 opacity-90 flex flex-col items-center justify-center p-4 text-center">
+                        <i data-lucide="map" class="w-10 h-10 text-gold-400 mb-2"></i>
+                        <p class="text-white font-serif text-sm font-semibold tracking-wide">Interactive Location Map</p>
+                        <p class="text-xs text-gray-500 max-w-xs mt-1">Simulated Luxury Core Hub System. Centered relative to Madison Square Plaza.</p>
+                        <div class="mt-4 border border-gold-400/30 text-gold-400 text-xs px-4 py-2 font-mono rounded-sm">40.7484° N, 73.9857° W</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black border-t border-gold-500/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-8">
+                <a href="#" class="flex items-center gap-2">
+                    <i data-lucide="flame" class="w-6 h-6 text-gold-500"></i>
+                    <span class="font-serif text-xl font-bold tracking-wider text-white">FLAME & FORK</span>
+                </a>
+                
+                <div class="flex gap-8 text-xs tracking-widest text-gray-500">
+                    <a href="#about" class="hover:text-gold-400 transition-colors">PRIVACY POLICY</a>
+                    <a href="#menu" class="hover:text-gold-400 transition-colors">TERMS OF USE</a>
+                    <a href="#reserve" class="hover:text-gold-400 transition-colors">CAREERS</a>
+                </div>
+
+                <div class="flex gap-4">
+                    <a href="#" aria-label="Instagram" class="w-9 h-9 border border-gray-800 hover:border-gold-400 text-gray-400 hover:text-gold-400 rounded-full flex items-center justify-center transition-all"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" aria-label="Facebook" class="w-9 h-9 border border-gray-800 hover:border-gold-400 text-gray-400 hover:text-gold-400 rounded-full flex items-center justify-center transition-all"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="#" aria-label="Twitter/X" class="w-9 h-9 border border-gray-800 hover:border-gold-400 text-gray-400 hover:text-gold-400 rounded-full flex items-center justify-center transition-all"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 pt-8 text-center md:text-left flex flex-col md:flex-row items-center justify-between text-xs text-gray-600">
+                <p>&copy; 2026 Flame & Fork Restaurant Group. All Rights Reserved.</p>
+                <p class="mt-2 md:mt-0 font-light tracking-wide">Designed for premium high-end gastronomy environments.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icon Pack
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Styling transition during page scrolling
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark-900', 'shadow-xl', 'py-1');
+                navbar.classList.remove('bg-dark-900/90');
+            } else {
+                navbar.classList.remove('bg-dark-900', 'shadow-xl', 'py-1');
+                navbar.classList.add('bg-dark-900/90');
+            }
+        });
+
+        // Custom Dynamic Lightbox Modal System
+        function openLightbox(imgUrl) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = imgUrl;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Lock context scrolling
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('flex');
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = ''; // Unlock context scrolling
+        }
+
+        // Modern Scroll-Reveal Interaction Setup using IntersectionObserver API
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Triggers execution once
+                }
+            });
+        }, {
+            threshold: 0.1, // Element activates when 10% visible
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
