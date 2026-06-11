@@ -12,7 +12,7 @@
     
     <script>
         tailwind.config = {
-            darkMode: 'class', // تفعيل الوضع الداكن عبر الكلاس
+            darkMode: 'class', 
             theme: {
                 extend: {
                     colors: {
@@ -40,11 +40,9 @@
         }
     </script>
     <style>
-        /* تطبيق خط Cairo عند تحويل الموقع للغة العربية */
         html[lang="ar"] { font-family: 'Cairo', sans-serif; }
         html[lang="ar"] .font-serif { font-family: 'Cairo', sans-serif; font-weight: 700; }
 
-        /* Scroll Reveal Custom Styles */
         .reveal {
             opacity: 0;
             transform: translateY(30px);
@@ -54,6 +52,28 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* أنيميشن مخصصة للقسم الأول عند تحميل الصفحة */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 1.2s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-700 { animation-delay: 0.7s; }
     </style>
 </head>
 <body class="bg-white dark:bg-dark-900 text-gray-800 dark:text-gray-300 font-sans antialiased overflow-x-hidden transition-colors duration-300">
@@ -113,22 +133,24 @@
 
     <section class="relative h-screen flex items-center justify-center bg-black overflow-hidden">
         <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80" alt="Gourmet Steak" class="w-full h-full object-cover opacity-40 scale-105 animate-[subtle-zoom_20s_infinite_alternate]">
-            <div class="absolute inset-0 bg-gradient-to-t from-white dark:from-dark-900 via-transparent to-transparent opacity-90 dark:opacity-100"></div>
+            <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-50">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-frying-diced-meat-in-a-pan-43180-large.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-white dark:from-dark-900 via-black/40 to-black/60 opacity-90 dark:opacity-100"></div>
         </div>
         
         <div class="relative z-10 text-center max-w-4xl mx-auto px-4 mt-16">
-            <div class="flex justify-center mb-4">
+            <div class="flex justify-center mb-4 animate-fade-in-up">
                 <i data-lucide="utensils" class="w-10 h-10 text-gold-400"></i>
             </div>
-            <p data-i18n="hero-welcome" class="text-gold-400 font-serif tracking-widest uppercase text-sm sm:text-base mb-3 block">Welcome to Flame & Fork</p>
-            <h1 id="hero-title" class="font-serif text-5xl sm:text-7xl lg:text-8xl font-bold text-white tracking-tight leading-tight mb-6">
+            <p data-i18n="hero-welcome" class="text-gold-400 font-serif tracking-widest uppercase text-sm sm:text-base mb-3 block animate-fade-in-up delay-100">Welcome to Flame & Fork</p>
+            <h1 id="hero-title" class="font-serif text-5xl sm:text-7xl lg:text-8xl font-bold text-white tracking-tight leading-tight mb-6 animate-fade-in-up delay-300">
                 A Fine Dining Experience <br><span class="text-gold-400 italic font-normal">Like No Other</span>
             </h1>
-            <p data-i18n="hero-desc" class="text-gray-300 dark:text-gray-400 max-w-xl mx-auto text-base sm:text-lg mb-10 font-light leading-relaxed">
+            <p data-i18n="hero-desc" class="text-gray-300 dark:text-gray-400 max-w-xl mx-auto text-base sm:text-lg mb-10 font-light leading-relaxed animate-fade-in-up delay-500">
                 Indulge in a culinary journey where master craftsmanship meets raw open flames, creating timeless dishes infused with modern luxury.
             </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up delay-700">
                 <a href="#reserve" data-i18n="hero-btn-reserve" class="w-full sm:w-auto bg-gold-500 hover:bg-gold-600 text-dark-900 px-8 py-4 font-bold tracking-widest text-sm transition-all duration-300 rounded-sm shadow-lg">RESERVE A TABLE</a>
                 <a href="#menu" data-i18n="hero-btn-menu" class="w-full sm:w-auto border border-white/20 hover:border-gold-400 hover:text-gold-400 text-white px-8 py-4 font-bold tracking-widest text-sm transition-all duration-300 rounded-sm backdrop-blur-sm">VIEW MENU</a>
             </div>
@@ -529,10 +551,8 @@
     </footer>
 
     <script>
-        // تهيئة أيقونات Lucide
         lucide.createIcons();
 
-        // نظام الترجمة والتحويل متعدد اللغات (English / Arabic)
         const translations = {
             en: {
                 "nav-about": "ABOUT", "nav-menu": "MENU", "nav-why": "WHY US", "nav-gallery": "GALLERY", "nav-contact": "CONTACT", "nav-book": "BOOK A TABLE",
@@ -628,7 +648,6 @@
                 }
             });
 
-            // تحديث نصوص خاصة قد تحتوي على وسوم فرعية
             if (lang === 'ar') {
                 document.getElementById('hero-title').innerHTML = `تجربة طهي فاخرة <br><span class="text-gold-400 italic font-normal">لا مثيل لها على الإطلاق</span>`;
             } else {
@@ -636,7 +655,6 @@
             }
         }
 
-        // تفعيل أزرار اللغات
         document.getElementById('lang-toggle').addEventListener('click', () => {
             updateLanguage(currentLang === 'en' ? 'ar' : 'en');
         });
@@ -644,7 +662,6 @@
             updateLanguage(currentLang === 'en' ? 'ar' : 'en');
         });
 
-        // نظام تحويل الوضع الداكن والفاتح (Dark / Light Mode)
         const themeToggleBtn = document.getElementById('theme-toggle');
         const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
         const themeIcon = document.getElementById('theme-icon');
@@ -679,7 +696,6 @@
         themeToggleBtn.addEventListener('click', toggleTheme);
         themeToggleMobileBtn.addEventListener('click', toggleTheme);
 
-        // القائمة المتجاوبة للهواتف الذكية (Mobile Menu)
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
 
@@ -693,7 +709,6 @@
             });
         });
 
-        // تأثيرات شريط التنقل عند التمرير ولون الـ Navbar
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
@@ -705,30 +720,25 @@
             }
         });
 
-        // شريط تقدم التمرير الذكي + حفظ واستعادة موضع التمرير عند الـ Refresh
         window.addEventListener('scroll', () => {
             const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
             const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
             const scrolled = (winScroll / height) * 100;
             document.getElementById('scrollProgress').style.width = scrolled + '%';
             
-            // حفظ موضع التمرير الحالي في الذاكرة المحلية
             localStorage.setItem('scrollPosition', winScroll);
         });
 
-        // استعادة الموضع وحساب شريط التقدم عند تحميل الصفحة (أو عمل Refresh)
         window.addEventListener('load', () => {
-            // تهيئة اللغة الافتراضية المحفوظة
             updateLanguage(currentLang);
             
             const savedScrollPosition = localStorage.getItem('scrollPosition');
             if (savedScrollPosition) {
                 window.scrollTo({
                     top: parseInt(savedScrollPosition, 10),
-                    behavior: 'instant' // العودة فوراً دون أنيميشن مزعج أثناء الرفرش
+                    behavior: 'instant'
                 });
                 
-                // إعادة حساب شريط التقدم بعد الرفرش مباشرة ليطابق النقطة المستعادة
                 setTimeout(() => {
                     const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
                     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -738,7 +748,6 @@
             }
         });
 
-        // نظام نافذة تكبير الصور (Lightbox Modal System)
         function openLightbox(imgUrl) {
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
@@ -755,7 +764,6 @@
             document.body.style.overflow = '';
         }
 
-        // تأثير ظهور العناصر عند التمرير (Modern Scroll-Reveal Setup)
         const revealElements = document.querySelectorAll('.reveal');
         
         const revealObserver = new IntersectionObserver((entries, observer) => {
